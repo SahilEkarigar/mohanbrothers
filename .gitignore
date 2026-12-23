@@ -1,0 +1,60 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# CodeIgniter 4 runtime / writable files
+/writable/cache/*
+!/writable/cache/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/enquiries.json
+
+# Uploaded media
+/public/uploads/*
+!/public/uploads/index.html
+!/public/uploads/.gitkeep
+
+# Dependencies
+/vendor/
+node_modules/
+/figma/dist/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# PHP / Testing / Linting
+/phpunit.xml
+.phpunit.result.cache
+.php-cs-fixer.cache
+/build/
+/coverage/
+
+# Backups & archives
+/mohanbrothers.zip
+/old/
+
+# Uncomment if you don't want to track the embedded figma git repo
+# /figma/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
