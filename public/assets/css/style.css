@@ -2950,6 +2950,225 @@ textarea.form-control {
 }
 
 /* 2. Product Showcase Section */
+/* =========================================================================
+   CLEAN, PROFESSIONAL CATEGORY PAGE REFINEMENTS
+   ========================================================================= */
+.cat-hero-section {
+  padding: clamp(36px, 4.5vw, 60px) 0 clamp(32px, 4vw, 52px);
+}
+
+.cat-hero-grid {
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.cat-hero-title {
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.cat-hero-subtitle {
+  font-size: 14.5px;
+  margin-bottom: 14px;
+}
+
+.cat-hero-desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 620px;
+}
+
+.cat-hero-image-frame {
+  height: 320px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.cat-clean-heading {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cat-clean-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cat-table-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cat-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  background: rgba(204, 34, 34, 0.14);
+  border: 1px solid rgba(204, 34, 34, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.cat-table-section {
+  padding: clamp(44px, 5vw, 68px) 0;
+}
+
+.cat-table-header-box {
+  margin-bottom: 22px;
+}
+
+.cat-table-responsive-wrap {
+  border-radius: 10px;
+}
+
+.cat-directory-table th {
+  padding: 13px 20px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.cat-directory-table td {
+  padding: 16px 20px;
+  vertical-align: middle;
+}
+
+.cat-row-prod-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14.5px;
+  transition: color 0.2s ease;
+}
+
+.cat-table-row:hover .cat-row-prod-link {
+  color: var(--primary-red);
+}
+
+.cat-table-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--primary-red);
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cat-table-btn:hover {
+  background: var(--primary-red-hover);
+  transform: translateX(2px);
+}
+
+.cat-outcomes-section {
+  padding: clamp(44px, 5vw, 68px) 0;
+}
+
+.cat-section-header {
+  margin-bottom: 26px;
+}
+
+.cat-outcomes-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cat-outcome-item {
+  padding: 18px 20px;
+  border-radius: 10px;
+  gap: 14px;
+  align-items: center;
+}
+
+.cat-outcome-num {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.cat-outcome-text {
+  font-size: 13.75px;
+  line-height: 1.55;
+}
+
+[data-theme="light"] .cat-clean-heading {
+  color: #0F172A;
+}
+
+[data-theme="light"] .cat-clean-sub {
+  color: #64748B;
+}
+
+[data-theme="light"] .cat-count-pill {
+  background: #FEE2E2;
+  border-color: #FECACA;
+  color: #B91C1C;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-hero-image-frame {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  border-color: #E2E8F0;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-row-prod-link {
+  color: #0F172A;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-row-prod-link strong {
+  color: inherit;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-table-row:hover .cat-row-prod-link {
+  color: var(--primary-red);
+}
+
+[data-theme="light"] .category-page-wrapper .cat-directory-table th {
+  background: #F8FAFC;
+  color: #334155;
+  border-bottom: 1.5px solid #E2E8F0;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-table-responsive-wrap {
+  border-color: #E2E8F0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .category-page-wrapper .cat-outcome-item {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+[data-theme="light"] .category-page-wrapper .cat-outcome-item:hover {
+  background: #FFFFFF;
+  border-color: rgba(204, 34, 34, 0.35);
+}
+
+@media (max-width: 768px) {
+  .cat-outcomes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-hero-image-frame {
+    height: 240px;
+  }
+}
+
 .prod-showcase-section {
   padding: clamp(36px, 5vw, 64px) 0 clamp(48px, 6vw, 80px);
   border-bottom: 1px solid var(--border);
