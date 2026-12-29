@@ -197,16 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const searchIndex = [
     { title: 'Theory of Machine Lab', type: 'Laboratory', url: window.location.origin + '/category/theory-of-machine-lab' },
-    { title: 'Fluid Mechanics Lab', type: 'Laboratory', url: window.location.origin + '/category/fluid-mechanics-lab' },
-    { title: 'Heat Transfer Lab', type: 'Laboratory', url: window.location.origin + '/category/heat-transfer-lab' },
-    { title: 'Refrigeration & Air Conditioning Lab', type: 'Laboratory', url: window.location.origin + '/category/refrigeration-lab' },
-    { title: 'Static Dynamic Balancing Apparatus (Code 1100)', type: 'Apparatus', url: window.location.origin + '/product/static-dynamic-balancing-apparatus' },
-    { title: 'Motorised Gyroscope Apparatus (Code 1101)', type: 'Apparatus', url: window.location.origin + '/product/motorised-gyroscope-apparatus' },
-    { title: 'Motorised Governor Apparatus (Code 1102)', type: 'Apparatus', url: window.location.origin + '/product/motorised-governor-apparatus' },
-    { title: 'Vapor Compression Refrigeration Test Rig (Code 1801)', type: 'Apparatus', url: window.location.origin + '/product/vapor-compression-refrigeration-test-rig' },
-    { title: 'Whirling of Shaft Apparatus (Code 1103)', type: 'Apparatus', url: window.location.origin + '/product/whirling-of-shaft-apparatus' },
-    { title: 'Cam Analysis Apparatus (Code 1104)', type: 'Apparatus', url: window.location.origin + '/product/cam-analysis-apparatus' },
-    { title: 'Universal Vibration Lab (Code 1105)', type: 'Apparatus', url: window.location.origin + '/product/universal-vibration-lab' }
+    { title: 'Static and Dynamic Balancing Apparatus (Code 1100(A))', type: 'Apparatus', url: window.location.origin + '/product/static-dynamic-balancing-apparatus' }
   ];
 
   const renderSearchResults = (query = '') => {
@@ -446,9 +437,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = await response.json().catch(() => null);
 
         if (prodFeedback) {
+          const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+          const selectedVars = (formData.get('selected_variations') || '').trim();
+          const configType = (formData.get('product_config') || 'Standard').trim();
+          const varNote = selectedVars ? ` (<strong>${escapeHtml(configType)}</strong> — Added features: <strong>${escapeHtml(selectedVars)}</strong>)` : '';
           prodFeedback.style.display = 'block';
           prodFeedback.className = 'prod-enquiry-feedback success';
-          prodFeedback.innerHTML = `<strong>Thank You!</strong> Your enquiry for <em>${formData.get('product_name') || 'this apparatus'}</em> has been submitted successfully. Our engineering team will send you the quotation and technical data sheet shortly.`;
+          prodFeedback.innerHTML = `<strong>Thank You!</strong> Your enquiry for <em>${escapeHtml(formData.get('product_name') || 'this apparatus')}</em>${varNote} has been submitted successfully. Our engineering team will send you the quotation and technical data sheet shortly.`;
         }
 
         prodEnquiryForm.reset();

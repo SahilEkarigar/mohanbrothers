@@ -110,9 +110,9 @@
                     <a href="#products-table" class="section-view-all">VIEW ALL CODES &rarr;</a>
                 </div>
 
-                <div class="cat-products-grid">
+                <div class="cat-products-grid<?= count($category['featured_products']) === 1 ? ' single-product' : '' ?>">
                     <?php foreach ($category['featured_products'] as $pIdx => $prod):
-                        $prodSlug = $prod['slug'] ?? ($prod['code'] === '1100' ? 'static-dynamic-balancing-apparatus' : ($prod['code'] === '1101' ? 'motorised-gyroscope-apparatus' : ($prod['code'] === '1102' ? 'motorised-governor-apparatus' : ($prod['code'] === '1801' ? 'vapor-compression-refrigeration-test-rig' : strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $prod['name']), '-'))))));
+                        $prodSlug = $prod['slug'] ?? ($prod['code'] === '1100' || $prod['code'] === '1100(A)' ? 'static-dynamic-balancing-apparatus' : ($prod['code'] === '1101' ? 'motorised-gyroscope-apparatus' : ($prod['code'] === '1102' ? 'motorised-governor-apparatus' : ($prod['code'] === '1801' ? 'vapor-compression-refrigeration-test-rig' : strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $prod['name']), '-'))))));
                         ?>
                         <div class="cat-prod-card fade-up" data-delay="<?= $pIdx * 75 ?>">
                             <div class="cat-prod-badge">CODE: <?= esc($prod['code']) ?></div>
@@ -223,27 +223,34 @@
 
 
     <!-- 6. Other Laboratory Categories Switcher -->
-    <section class="cat-switcher-section">
-        <div class="container-custom">
-            <div class="cat-section-header fade-up">
-                <span class="section-tag">EXPLORE MORE</span>
-                <h2 class="section-heading" style="font-size: clamp(24px, 3.2vw, 40px);">OTHER ENGINEERING LABORATORIES
-                </h2>
-            </div>
+    <?php
+    $otherCategories = array_filter(
+        $all_categories ?? [],
+        static fn (string $cSlug): bool => $cSlug !== ($category['slug'] ?? ''),
+        ARRAY_FILTER_USE_KEY
+    );
+    ?>
+    <?php if (!empty($otherCategories)): ?>
+        <section class="cat-switcher-section">
+            <div class="container-custom">
+                <div class="cat-section-header fade-up">
+                    <span class="section-tag">EXPLORE MORE</span>
+                    <h2 class="section-heading" style="font-size: clamp(24px, 3.2vw, 40px);">OTHER ENGINEERING LABORATORIES
+                    </h2>
+                </div>
 
-            <div class="cat-switcher-grid">
-                <?php foreach ($all_categories as $cSlug => $catItem): ?>
-                    <?php if ($cSlug !== $category['slug']): ?>
+                <div class="cat-switcher-grid">
+                    <?php foreach ($otherCategories as $cSlug => $catItem): ?>
                         <a href="<?= base_url('category/' . $cSlug) ?>" class="cat-switcher-card fade-up">
                             <span class="cat-switcher-num"><?= esc($catItem['num']) ?></span>
                             <h3 class="cat-switcher-title"><?= esc($catItem['title']) ?></h3>
                             <span class="cat-switcher-link">View Lab Details &rarr;</span>
                         </a>
-                    <?php endif; ?>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    <?php endif; ?>
 
 
     <!-- 7. Pre-filled Enquiry & Quotation Section -->

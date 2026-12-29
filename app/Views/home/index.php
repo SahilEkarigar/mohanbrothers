@@ -95,7 +95,8 @@
                         </h2>
 
                         <p class="hero-desc">
-                            For more than seven decades, Mohan Brothers (Ambros India) has been India's premier manufacturer
+                            For more than seven decades, Mohan Brothers (Ambros India) has been India's premier
+                            manufacturer
                             and trusted benchmark for high-precision engineering models, laboratory apparatus, and
                             technical educational equipment.
                         </p>
@@ -238,25 +239,32 @@
                         EXPLORE OUR<br>ENGINEERING WORLD
                     </h2>
                 </div>
-                <a href="#products" class="section-view-all">VIEW ALL LABS &rarr;</a>
+                <a href="<?= base_url('category/theory-of-machine-lab') ?>" class="section-view-all">VIEW LAB PRODUCTS &rarr;</a>
             </div>
         </div>
 
         <div class="labs-list">
-            <?php foreach (array_slice($labs, 0, 4) as $i => $lab): ?>
+            <?php
+            // Currently showing only Theory of Machine Lab (num 01)
+            $visibleLabs = array_values(array_filter(
+                $labs,
+                static fn (array $lab): bool => ($lab['num'] ?? '') === '01' && ($lab['slug'] ?? '') === 'theory-of-machine-lab'
+            ));
+            ?>
+            <?php foreach ($visibleLabs as $i => $lab): ?>
                 <div class="fade-up" data-delay="<?= $i * 50 ?>">
-                    <a href="#" class="lab-row-item">
-                        <div class="lab-row-thumb">
-                            <img src="<?= esc($lab['img']) ?>" alt="<?= esc(str_replace("\n", ' ', $lab['title'])) ?>"
-                                loading="lazy">
-                        </div>
+                    <a href="<?= base_url('category/' . $lab['slug']) ?>" class="lab-row-item">
+                            <div class="lab-row-thumb">
+                                <img src="<?= esc($lab['img']) ?>" alt="<?= esc(str_replace("\n", ' ', $lab['title'])) ?>"
+                                    loading="lazy">
+                            </div>
 
-                        <div class="lab-row-info">
-                            <h3 class="lab-row-title"><?= nl2br(esc($lab['title'])) ?></h3>
-                            <p class="lab-row-desc"><?= esc($lab['desc']) ?></p>
-                            <span class="lab-row-action">EXPLORE LAB &rarr;</span>
-                        </div>
-                    </a>
+                            <div class="lab-row-info">
+                                <h3 class="lab-row-title"><?= nl2br(esc($lab['title'])) ?></h3>
+                                <p class="lab-row-desc"><?= esc($lab['desc']) ?></p>
+                                <span class="lab-row-action">EXPLORE LAB &rarr;</span>
+                            </div>
+                        </a>
                 </div>
             <?php endforeach; ?>
             <div class="labs-bottom-border"></div>
@@ -354,7 +362,8 @@
 <!-- =========================================================================
      6. APPLICATIONS SHOWCASE (HORIZONTAL SCROLL / SLIDER)
      ========================================================================= -->
-<section class="section-padding applications-section" id="applications" style="overflow: hidden; padding-bottom: clamp(60px, 8vw, 100px);">
+<section class="section-padding applications-section" id="applications"
+    style="overflow: hidden; padding-bottom: clamp(60px, 8vw, 100px);">
     <div class="container-custom">
         <div class="fade-up" style="margin-bottom: 36px;">
             <div class="section-header-flex" style="margin-bottom: 0;">
@@ -366,10 +375,16 @@
                 </div>
                 <div class="app-slider-controls">
                     <button type="button" class="app-slider-arrow prev" id="appPrevBtn" aria-label="Previous Slide">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
                     </button>
                     <button type="button" class="app-slider-arrow next" id="appNextBtn" aria-label="Next Slide">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
                     </button>
                 </div>
             </div>

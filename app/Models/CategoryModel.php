@@ -10,78 +10,31 @@ class CategoryModel
             'num' => '01',
             'title' => 'Theory of Machine Lab',
             'subtitle' => 'Kinematics, Dynamics, Balancing, Cams, Gyroscopic Precession & Vibration Analysis',
-            'hero_img' => 'https://images.unsplash.com/photo-1581093803931-46e730e7622e?w=1600&h=800&fit=crop&auto=format',
+            'hero_img' => 'assets/category/Theory-of-Machine-Lab.png',
             'desc' => 'Theory of Machine Lab deals with the study of relative motion between the various parts of a machine, and the forces acting upon them. The main objective of this laboratory is to impart practical knowledge on the design, kinematics, and dynamic analysis of mechanisms for specified machine motions. Ambros India manufactures and exports a comprehensive range of precision educational apparatus calibrated for university curricula across India and worldwide.',
             'learning_outcomes' => [
-                'Analyze planar mechanisms, degrees of freedom, and kinematic inversions.',
-                'Perform static and dynamic multi-plane balancing of rotating masses.',
-                'Evaluate gyroscopic couple and stability in aircraft, ships, and automobile systems.',
-                'Study centrifugal governors and sensitivity under varying load characteristics.',
-                'Measure critical whirling speeds of shafts with different end-support configurations.',
-                'Generate involute gear tooth profiles and examine interference and undercutting phenomena.'
+                'Demonstrate imbalance-induced vibrations at various shaft speeds.',
+                'Compare static, dynamic, and general imbalance conditions.',
+                'Determine imbalance magnitude using calibrated external moment weights.',
+                'Execute practical static and dynamic balancing operations safely.'
             ],
             'featured_products' => [
                 [
-                    'code' => '1100',
-                    'name' => 'Static & Dynamic Balancing Apparatus',
-                    'img' => 'https://images.unsplash.com/photo-1581093803931-46e730e7622e?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Precision test bench with four unbalance planes, optical angular measurement, and dynamic counterweights for multi-plane balancing study.',
-                    'specs' => 'Shaft dia: 15mm | Motor: Variable speed DC with controller | Unbalance masses: Brass calibrated'
-                ],
-                [
-                    'code' => '1101',
-                    'name' => 'Motorised Gyroscope Apparatus',
-                    'img' => 'https://images.unsplash.com/photo-1581093577421-f561a654a353?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Heavy brass rotor coupled to variable speed motor mounted in double gimbal frame to verify gyroscopic couple relationship T = I.ω.ωp.',
-                    'specs' => 'Rotor: Precision balanced brass | Speed: 0-3000 RPM | Counter weights: Calibrated stainless steel'
-                ],
-                [
-                    'code' => '1102',
-                    'name' => 'Motorised Governor Apparatus',
-                    'img' => 'https://images.unsplash.com/photo-1602052577122-f73b9710adba?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Interchangeable test rig for Watt, Porter, Proell and Hartnell governors with speed sensors and sleeve displacement scale.',
-                    'specs' => 'Governor heads: 4 interchangeable sets | Drive: Variable speed motor | Measurement: Digital RPM & Linear scale'
-                ],
-                [
-                    'code' => '1103',
-                    'name' => 'Whirling of Shaft Apparatus',
-                    'img' => 'https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Demonstrates primary and secondary nodes and critical speeds of continuous shafts under various end fixation conditions.',
-                    'specs' => 'Shaft specimens: 3 dia sizes | Length: 1000mm | Fixation: Supported-Supported, Fixed-Supported, Fixed-Fixed'
-                ],
-                [
-                    'code' => '1104',
-                    'name' => 'Cam Analysis Apparatus',
-                    'img' => 'https://images.unsplash.com/photo-1532186773960-85649e5cb70b?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Motorized cam and follower apparatus with dial indicator and digital sensor to plot cam profiles and study jump phenomena.',
-                    'specs' => 'Cams: Circular arc, Tangent, Eccentric | Followers: Roller, Flat, Knife-edge | Spring rating: Variable'
-                ],
-                [
-                    'code' => '1105',
-                    'name' => 'Universal Vibration Lab (11 Experiments)',
-                    'img' => 'https://images.unsplash.com/photo-1717386255773-1e3037c81788?w=600&h=450&fit=crop&auto=format',
-                    'desc' => 'Comprehensive modular test frame covering free, forced, damped, undamped, torsional, and transverse vibrations.',
-                    'specs' => 'Frame: Heavy-duty slotted frame | Exciter: Mechanical/Electrodynamic | Damping: Viscous fluid dashpot'
+                    'code' => '1100(A)',
+                    'slug' => 'static-dynamic-balancing-apparatus',
+                    'name' => 'Static and Dynamic Balancing Apparatus',
+                    'img' => 'assets/images/1100a-static-dynamic-balancing.jpg',
+                    'desc' => 'Designed to clearly demonstrate the principles of imbalance and the balancing process. Features a precision smooth shaft with four adjustable imbalance masses, variable-speed belt-driven motor (0–1400 RPM), digital speed indicator, and a transparent protective safety enclosure. Customizable with optional features directly on the product page.',
+                    'specs' => 'Masses: 4 adjustable | Max Imbalance: 880 cmg | Speed: 0–1400 RPM | Power: 230V AC, 50Hz (50–100 W)'
                 ]
             ],
             'products_table' => [
-                ['code' => '1100', 'name' => 'Static Dynamic Balancing Apparatus', 'category' => 'Balancing Systems'],
-                ['code' => '1101', 'name' => 'Motorised Gyroscope Apparatus', 'category' => 'Gyroscopic Systems'],
-                ['code' => '1102', 'name' => 'Motorised Governor Apparatus (Watt, Porter, Proell, Hartnell)', 'category' => 'Governor Systems'],
-                ['code' => '1103', 'name' => 'Whirling Of Shaft Apparatus', 'category' => 'Dynamics & Vibration'],
-                ['code' => '1104', 'name' => 'Cam Analysis Apparatus with Jump Phenomenon Study', 'category' => 'Mechanism Analysis'],
-                ['code' => '1105', 'name' => 'Vibration Lab Test Rig (Complete 11 Experiments)', 'category' => 'Dynamics & Vibration'],
-                ['code' => '1106', 'name' => 'Generation Of Involute Gear Tooth Profile Apparatus', 'category' => 'Gear & Mechanism'],
-                ['code' => '1107', 'name' => 'Interference & Undercutting Gear Demonstration Model', 'category' => 'Gear & Mechanism'],
-                ['code' => '1108', 'name' => 'Coriolis Component Of Acceleration Test Rig', 'category' => 'Kinematic Analysis'],
-                ['code' => '1109', 'name' => 'Slip & Creep Measurement Apparatus', 'category' => 'Friction & Power Transmission'],
-                ['code' => '1110', 'name' => 'Epicyclic Gear Train Holding Torque Apparatus', 'category' => 'Gear Trains'],
-                ['code' => '1111', 'name' => 'Journal Bearing Pressure Distribution Apparatus', 'category' => 'Tribology & Bearings'],
-                ['code' => '1112', 'name' => 'Dead Weight Pressure Gauge Tester', 'category' => 'Calibration & Measurement'],
-                ['code' => '1113A', 'name' => 'Milling Tool Dynamometer (3-Component Strain Gauge)', 'category' => 'Cutting Force Measurement'],
-                ['code' => '1113B', 'name' => 'Grinder Tool Dynamometer', 'category' => 'Cutting Force Measurement'],
-                ['code' => '1113C', 'name' => 'Lathe Tool Dynamometer (2-Component / 3-Component)', 'category' => 'Cutting Force Measurement'],
-                ['code' => '1113D', 'name' => 'Drilling Tool Dynamometer (Torque & Thrust)', 'category' => 'Cutting Force Measurement']
+                [
+                    'code' => '1100(A)',
+                    'slug' => 'static-dynamic-balancing-apparatus',
+                    'name' => 'Static and Dynamic Balancing Apparatus (Customizable)',
+                    'category' => 'Balancing Systems'
+                ]
             ]
         ],
 

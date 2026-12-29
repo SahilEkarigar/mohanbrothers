@@ -41,4 +41,23 @@ class Product extends BaseController
 
         return view('product/view', $data);
     }
+
+    public function downloadBrochure(string $slug = 'static-dynamic-balancing-apparatus')
+    {
+        $product = $this->productModel->getProduct($slug);
+
+        if (!$product || empty($product['brochure'])) {
+            return redirect()->back()->with('error', 'Brochure is not available for this product.');
+        }
+
+        $relativePath = ltrim($product['brochure'], '/\\');
+        $fullPath = FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+
+        if (!is_file($fullPath)) {
+            return redirect()->back()->with('error', 'Brochure file not found.');
+        }
+
+        $downloadName = basename($fullPath);
+        return $this->response->download($fullPath, null)->setFileName($downloadName);
+    }
 }

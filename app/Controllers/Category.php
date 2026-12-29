@@ -16,15 +16,15 @@ class Category extends BaseController
 
     public function view(string $slug = 'theory-of-machine-lab'): string
     {
-        $category = $this->categoryModel->getCategory($slug);
+        // Currently restricted to Theory of Machine Lab only
+        $allowedSlug = 'theory-of-machine-lab';
+        $category = $this->categoryModel->getCategory($allowedSlug);
 
         if (!$category) {
-            // Default to theory-of-machine-lab or show 404
-            $all = $this->categoryModel->getAllCategories();
-            $category = reset($all);
+            throw PageNotFoundException::forPageNotFound('Category not found.');
         }
 
-        $allCategories = $this->categoryModel->getAllCategories();
+        $allCategories = [$allowedSlug => $category];
 
         $data = [
             'title' => $category['title'] . ' | Mohan Brothers — Ambros India',

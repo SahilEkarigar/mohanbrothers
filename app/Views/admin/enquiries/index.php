@@ -92,6 +92,14 @@
                                     <?php if (!empty($enq['product_code'])): ?>
                                         <span class="code-tag" style="font-size: 10px;">CODE: <?= esc($enq['product_code']) ?></span>
                                     <?php endif; ?>
+                                    <?php if (!empty($enq['product_config']) && strtolower($enq['product_config']) === 'customized'): ?>
+                                        <span style="display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #b91c1c; color: #FFF; text-transform: uppercase; margin-left: 4px;">Customized</span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($enq['selected_variations'])): ?>
+                                        <div style="font-size: 11px; color: #fca5a5; margin-top: 4px; line-height: 1.4;">
+                                            <strong>Custom Features:</strong> <?= esc($enq['selected_variations']) ?>
+                                        </div>
+                                    <?php endif; ?>
                                 <?php else: ?>
                                     <span
                                         style="font-size: 12.5px; color: #CCC;"><?= esc($enq['category'] ?: 'General Laboratory Request') ?></span>
@@ -231,7 +239,12 @@
         replyBtn.href = 'mailto:' + (data.email || '') + '?subject=Regarding%20your%20quotation%20request%20-%20Ambros%20India';
 
         document.getElementById('modalEnqLoc').textContent = [data.city, data.country].filter(Boolean).join(', ') || 'N/A';
-        document.getElementById('modalEnqProduct').textContent = data.product_name ? (data.product_name + (data.product_code ? ' (Code: ' + data.product_code + ')' : '')) : (data.category || 'General Enquiry');
+        const configSuffix = data.selected_variations
+            ? ' [' + (data.product_config || 'Customized') + ': ' + data.selected_variations + ']'
+            : (data.product_config ? ' [' + data.product_config + ']' : '');
+        document.getElementById('modalEnqProduct').textContent = data.product_name
+            ? (data.product_name + (data.product_code ? ' (Code: ' + data.product_code + ')' : '') + configSuffix)
+            : (data.category || 'General Enquiry');
         document.getElementById('modalEnqMessage').textContent = data.message || 'No message provided.';
 
         const modal = document.getElementById('enquiryDetailModal');

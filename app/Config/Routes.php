@@ -6,6 +6,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 $routes->get('category/(:segment)', 'Category::view/$1');
 $routes->get('category', 'Category::view/theory-of-machine-lab');
+$routes->get('product/(:segment)/brochure', 'Product::downloadBrochure/$1');
 $routes->get('product/(:segment)', 'Product::view/$1');
 $routes->get('product', 'Product::view/static-dynamic-balancing-apparatus');
 $routes->post('enquiry', 'Enquiry::submit');

@@ -14,8 +14,10 @@ class Enquiry extends BaseController
             'phone'     => 'permit_empty|max_length[30]',
             'user_type' => 'permit_empty|max_length[50]',
             'country'   => 'permit_empty|max_length[100]',
-            'category'  => 'permit_empty|max_length[150]',
-            'message'   => 'permit_empty|max_length[1000]',
+            'category'            => 'permit_empty|max_length[150]',
+            'product_config'      => 'permit_empty|max_length[50]',
+            'selected_variations' => 'permit_empty|max_length[500]',
+            'message'             => 'permit_empty|max_length[1000]',
         ];
 
         if (! $this->validate($rules)) {
@@ -31,21 +33,35 @@ class Enquiry extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
+        $rawVariations = $this->request->getPost('selected_variations');
+        if (is_array($rawVariations)) {
+            $selectedVariations = implode(', ', array_filter(array_map('trim', $rawVariations)));
+        } else {
+            $selectedVariations = trim((string) ($rawVariations ?? ''));
+        }
+
+        $productConfig = trim((string) ($this->request->getPost('product_config') ?? ''));
+        if ($productConfig === '') {
+            $productConfig = $selectedVariations !== '' ? 'Customized' : 'Standard';
+        }
+
         $enquiryData = [
-            'id'           => uniqid('ENQ-'),
-            'name'         => $this->request->getPost('name'),
-            'email'        => $this->request->getPost('email'),
-            'phone'        => $this->request->getPost('phone'),
-            'user_type'    => $this->request->getPost('user_type') ?: 'Institute',
-            'country'      => $this->request->getPost('country') ?: 'India',
-            'city'         => $this->request->getPost('city') ?: '',
-            'category'     => $this->request->getPost('category') ?: '',
-            'product_name' => $this->request->getPost('product_name') ?: '',
-            'product_code' => $this->request->getPost('product_code') ?: '',
-            'message'      => $this->request->getPost('message'),
-            'status'       => 'new',
-            'created_at'   => date('Y-m-d H:i:s'),
-            'ip_address'   => $this->request->getIPAddress(),
+            'id'                  => uniqid('ENQ-'),
+            'name'                => $this->request->getPost('name'),
+            'email'               => $this->request->getPost('email'),
+            'phone'               => $this->request->getPost('phone'),
+            'user_type'           => $this->request->getPost('user_type') ?: 'Institute',
+            'country'             => $this->request->getPost('country') ?: 'India',
+            'city'                => $this->request->getPost('city') ?: '',
+            'category'            => $this->request->getPost('category') ?: '',
+            'product_name'        => $this->request->getPost('product_name') ?: '',
+            'product_code'        => $this->request->getPost('product_code') ?: '',
+            'product_config'      => $productConfig,
+            'selected_variations' => $selectedVariations,
+            'message'             => $this->request->getPost('message'),
+            'status'              => 'new',
+            'created_at'          => date('Y-m-d H:i:s'),
+            'ip_address'          => $this->request->getIPAddress(),
         ];
 
         // Store enquiry in writable logs/enquiries.json or database if configured
